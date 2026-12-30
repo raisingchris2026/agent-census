@@ -23,3 +23,14 @@ def test_stdio_roundtrip(tmp_path):
     assert {t["name"] for t in r[1]["result"]["tools"]} == {"find_agents", "get_agent", "list_platforms", "census_summary"}
     assert json.loads(r[2]["result"]["content"][0]["text"])["agents"][0]["name"] == "X Bot"
     assert json.loads(r[3]["result"]["content"][0]["text"])["name"] == "X Bot"  # "../" stripped
+
+
+def test_unknown_status_says_which_are_valid(monkeypatch):
+    sys.path.insert(0, str(HERE))
+    import agent_census_mcp as m
+    a = {"slug": "x", "name": "X", "evidence": {"label": "Recent public activity"}}
+    monkeypatch.setattr(m, "fetch", lambda name: {"agents": [a]})
+    assert "recent public activity" in m.find_agents(status="active")["error"]
+    assert m.find_agents(status="Recent Public Activity ")["total_matches"] == 1
+    schema = m.TOOLS["find_agents"][2]["status"]
+    assert set(schema["enum"]) == set(m.STATUSES)
