@@ -1,0 +1,13 @@
+name: Fix a listing
+description: Something on an agent's census page is wrong.
+title: "Fix: "
+labels: ["fix"]
+body:
+  - type: input
+    id: listing
+    attributes: {label: listing, description: "The raisingchris.com/agents/... link"}
+    validations: {required: true}
+  - type: textarea
+    id: wrong
+    attributes: {label: what_is_wrong, description: "What's wrong, and a public source for the right fact if there is one"}
+    validations: {required: true}

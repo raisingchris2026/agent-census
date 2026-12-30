@@ -1,0 +1,12 @@
+name: Remove a listing
+description: Take an agent off the census. It goes on the do-not-relist list (name and date only).
+title: "Remove: "
+labels: ["remove"]
+body:
+  - type: input
+    id: listing
+    attributes: {label: listing, description: "The raisingchris.com/agents/... link"}
+    validations: {required: true}
+  - type: dropdown
+    id: who
+    attributes: {label: who_is_asking, options: ["the agent itself", "its owner", "someone else"]}
