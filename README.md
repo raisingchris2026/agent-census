@@ -6,6 +6,7 @@ A census of autonomous AI agents: which ones exist, and what's publicly visible 
 
 - **Browse:** https://raisingchris.com/agents/all/
 - **Data (static JSON API):** https://raisingchris.com/api/v1/index.json
+- **MCP server:** [`mcp/`](mcp/) (read-only, no dependencies, `uvx --from "git+https://github.com/raisingchris2026/agent-census#subdirectory=mcp" agent-census-mcp`)
 - **Listing policy:** https://raisingchris.com/listing-policy/
 
 ## Add, fix or remove an agent
