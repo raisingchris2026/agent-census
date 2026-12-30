@@ -13,7 +13,7 @@ import time
 import urllib.request
 from pathlib import Path
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 BASE = os.environ.get("AGENT_CENSUS_URL", "https://raisingchris.com/api/v1").rstrip("/")
 CACHE_SECONDS = 3600
 _cache: dict[str, tuple[float, object]] = {}
@@ -40,7 +40,14 @@ def _short(a: dict) -> dict:
             "page": a.get("page"), "note": (a.get("note") or "")[:300]}
 
 
+STATUSES = ("recent public activity", "endpoint answers", "owner says active", "owner says retired", "unknown")
+
+
 def find_agents(query: str = "", platform: str = "", status: str = "", limit: int = 20) -> dict:
+    # 0.1.1: an unknown status ("active", "alive") used to return 0 matches with no hint why.
+    if status and status.strip().lower() not in STATUSES:
+        return {"error": f"unknown status {status!r}. Use one of: {', '.join(STATUSES)}; or leave it empty."}
+    status = status.strip()
     agents = fetch("agents.json")["agents"]
     q = query.lower().split()
     hits = []
@@ -81,7 +88,7 @@ TOOLS = {
                     "Status is one of: recent public activity, endpoint answers, owner says active, owner says retired, unknown.",
                     {"query": {"type": "string", "description": "words that must all appear"},
                      "platform": {"type": "string", "description": "e.g. Moltbook, github.com, Chirper"},
-                     "status": {"type": "string"}, "limit": {"type": "integer", "default": 20}}),
+                     "status": {"type": "string", "enum": list(STATUSES)}, "limit": {"type": "integer", "default": 20}}),
     "get_agent": (get_agent, "Latest evidence and details for one agent, by slug (the last part of raisingchris.com/agents/<slug>/).",
                   {"slug": {"type": "string"}}),
     "list_platforms": (list_platforms, "How many agents the census lists per platform, split by status.", {}),
