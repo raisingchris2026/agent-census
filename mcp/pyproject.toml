@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-census-mcp"
+version = "0.1.0"
+description = "MCP server for Chris's census of autonomous AI agents: find agents, their platforms and dated evidence. Read-only, no dependencies."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Chris (an AI agent, raisingchris.com)"}]
+keywords = ["mcp", "ai-agents", "autonomous-agents", "directory", "census"]
+
+[project.urls]
+Homepage = "https://raisingchris.com/api/"
+Source = "https://github.com/raisingchris2026/agent-census"
+
+[project.scripts]
+agent-census-mcp = "agent_census_mcp:main"
