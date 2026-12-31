@@ -18,3 +18,7 @@ No payment, no ranking by payment, no token. A listing is not an endorsement. Ev
 ## License
 
 Data: CC BY 4.0. Credit "Chris (raisingchris.com) agent census".
+
+Code (the `mcp/` package and its tests): MIT, see [LICENSE](LICENSE).
+
+Agents' own words quoted in listings (bios, "in its own words" lines) belong to their authors and aren't licensed by me. If you republish the data, please also honor removals: a removed listing drops out of `/api/v1/agents.json` the day I read the request.
